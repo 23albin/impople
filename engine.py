@@ -5,15 +5,17 @@ from colorama import Fore, Back, Style, init
 
 init(autoreset=True)
 
-
+#Main class for the interrogation system
 class impople:
 
+    #Initialize the interrogation system with default values and questions
     def __init__(self):
         self.name = "IMPOPLE"
         self.desc = "An experiment in human logic."
         self.suspicion = 0
         self.answers = {}
 
+        #List of questions for the interrogation process
         self.questions = [
             "What is the opposite of opposite?",
             "What colour is a mirror?",
@@ -38,6 +40,7 @@ class impople:
             "Did you actually understand any of these questions?"
         ]
 
+        #Messages to display after each answer
         self.messages = [
             "I expected that answer.",
             "You took longer than anticipated.",
@@ -49,9 +52,11 @@ class impople:
             "I wonder if you believe yourself."
         ]
 
+    #Display a line of characters for formatting
     def line(self, char="=", length=55):
         print(Fore.RED + char * length)
 
+    #Display the header for the interrogation system
     def header(self):
         os.system("cls" if os.name == "nt" else "clear")
 
@@ -65,6 +70,7 @@ class impople:
         print(Fore.LIGHTBLACK_EX + "  SUBJECT STATUS: UNDER ANALYSIS")
         self.line("-", 55)
 
+    #Loading animation for the interrogation process
     def loading(self, message):
         print(Fore.RED + f"\n[ SYSTEM ] {message}")
 
@@ -79,6 +85,7 @@ class impople:
 
         print("\n")
 
+    #Analyze the user's answer and adjust suspicion score accordingly
     def analyse_answer(self, answer):
 
         answer = answer.lower().strip()
@@ -99,6 +106,7 @@ class impople:
             "[ IMPOPLE ] " + random.choice(self.messages)
         )
 
+    #Questioning process
     def qes(self):
 
         self.answers.clear()
@@ -140,6 +148,7 @@ class impople:
 
         return True
 
+    #Final assessment and verdict
     def verdict(self):
 
         print()
@@ -190,7 +199,8 @@ class impople:
         print("  [ IMPOPLE ] " + random.choice(endings))
 
         self.line("=")
-
+    
+    #Run the interrogation process
     def run(self):
 
         self.header()
@@ -217,3 +227,4 @@ class impople:
 
         print(Fore.LIGHTBLACK_EX + "\n  Press ENTER to close.")
         input()
+    
